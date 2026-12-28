@@ -1,10 +1,15 @@
+[README.md](https://github.com/user-attachments/files/36913609/README.md)
 # RouteLab
 
-RouteLab helps level designers find passages that could strand a player. Draw a map, choose an entry and an objective, then check every passage closure in one run. The results show which routes survive, which detours cost more and where a level needs a second exit.
+If a gate closes behind the player, can they still reach the exit? RouteLab helps level designers answer that question before building a level. Draw rooms and passages, choose an entry and an objective, then test each passage closure in one run. RouteLab shows which closures leave the route intact, force a detour or cut off the objective.
 
 **v0.1.0-preview.1 · Experimental portfolio preview.** For local evaluation only. Do not use in production.
 
-**Demo · Foundry Crossing.** RouteLab starts with an empty canvas. Choose **Load Foundry Crossing** to see this example.
+> **Known limitation.** Both 30-cycle tests failed the 128 MiB limit for peak memory growth across the browser. The [exception for this preview](RELEASE-NOTES.md#memory-exception) leaves the stable release requirements unchanged.
+
+**Foundry Crossing demo**
+
+On first launch you’ll see an empty canvas in **Manual** mode, with zero rooms, zero passages and no results. Choose **Load Foundry Crossing** to load and analyze the example below.
 
 ![Foundry Crossing in Inspect mode. Closing C–D sends the route from S to T through E, raising its cost from 4 to 7. The table identifies D–T as the only closure that disconnects T.](docs/foundry-crossing.png)
 
@@ -18,7 +23,7 @@ RouteLab helps level designers find passages that could strand a player. Draw a 
 
 The verified environment is desktop Chrome 159 on Windows with Node.js 24.24.0 and npm 11.19.1. Physical touchscreens, other browsers and other operating systems remain unverified. See the [development notes](DEVELOPMENT.md) for setup and checks.
 
-Extract the source ZIP. In the folder containing `package.json`, open PowerShell and check your versions.
+Download the source ZIP from the [preview release](https://github.com/aadarsha-hiremath/RouteLab/releases/tag/v0.1.0-preview.1) and extract it. In the folder containing `package.json`, open PowerShell and check your versions.
 
 ```powershell
 node --version
@@ -36,7 +41,7 @@ Open `http://127.0.0.1:4173/` in Chrome. The launcher compiles the app and serve
 
 ## Try Foundry Crossing
 
-Choose **Load Foundry Crossing** on the empty canvas. RouteLab checks all nine passages in the sample.
+Choose **Load Foundry Crossing** on the empty canvas. RouteLab checks all nine passages between the eight rooms. Each row shows what happens when just that passage closes.
 
 1. Start with the highlighted C–D passage. The original journey costs 4. Closing C–D raises the cost to 7.
 2. Select D–T. Without that passage, the objective is unreachable.
@@ -66,6 +71,8 @@ All passage costs are positive, so the [engine](src/resilience.ts) uses [Dijkstr
 
 For an indexed graph with `n` rooms, `m` passages and `k` passages on the chosen route, the summary takes `k + 1` searches instead of `m + 1`. Time is `O((k + 1) × (n + m log(m + 2)))` and space is `O(n + m)`. A single corridor offers no savings. If the objective is already unreachable, one search suffices.
 
+In Foundry Crossing, the original route has four passages. The summary therefore takes five searches for the nine closures, compared with ten if every closure required a fresh search.
+
 The summary distinguishes an equally cheap detour from an intact route. RouteLab computes bypass details on demand. Selecting a closure can cost another search, but the summary need only store one row per passage and the original route.
 
 ## Tests and measured results
@@ -86,6 +93,8 @@ All 36 tests passed. The [independent test oracle](tests/oracle.ts) removes pass
 
 The timing and memory measurements used Chrome 159 on Windows before the change to an empty starting canvas. Timing varies by machine. Memory covers the whole test browser process tree, including GPU processes. The [release notes](RELEASE-NOTES.md) explain the failed check.
 
+## Workload and limits
+
 The engine accepts 2–512 rooms and up to 2,048 two-way passages with integer costs from 1 to 999,999,999. Each result covers one entry, one objective and one closure. The model cannot represent locks, one-way movement or simultaneous closures.
 
 ## Security and privacy
@@ -105,3 +114,6 @@ This preview is for evaluation. For a non-sensitive bug, open a GitHub issue wit
 RouteLab uses the [MIT License](LICENSE). Copyright (c) 2026 Aadarsha Hiremath.
 Keep the [legacy MIT notice](LEGACY-LICENSE.txt) with the reused material. See [source and licensing](PROVENANCE.md) for attribution and third-party terms.
 
+## How this preview was reviewed
+
+OpenAI Codex assisted with implementation, testing and documentation. The project owner tested the Windows workflows and approved this preview. Independent human review remains pending and is required for a stable release.
