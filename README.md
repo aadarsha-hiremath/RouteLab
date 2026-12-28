@@ -1,7 +1,9 @@
-[README.md](https://github.com/user-attachments/files/36913609/README.md)
+
 # RouteLab
 
 If a gate closes behind the player, can they still reach the exit? RouteLab helps level designers answer that question before building a level. Draw rooms and passages, choose an entry and an objective, then test each passage closure in one run. RouteLab shows which closures leave the route intact, force a detour or cut off the objective.
+
+**v0.1.0-preview.1 · Experimental portfolio preview.** For local evaluation only. Do not use in production.
 
 > **Known limitation.** Both 30-cycle tests failed the 128 MiB limit for peak memory growth across the browser. The [exception for this preview](RELEASE-NOTES.md#memory-exception) leaves the stable release requirements unchanged.
 
