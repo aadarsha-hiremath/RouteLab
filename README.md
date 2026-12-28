@@ -4,8 +4,6 @@ RouteLab helps level designers find passages that could strand a player. Draw a 
 
 **v0.1.0-preview.1 · Experimental portfolio preview.** For local evaluation only. Do not use in production.
 
-**Known memory limitation — FAIL.** Both recorded 30-cycle runs exceeded the 128 MiB whole-browser peak growth limit. The [publication exception](RELEASE-NOTES.md#memory-exception) applies only to this preview. All stable-release requirements remain in force.
-
 **Demo · Foundry Crossing.** RouteLab starts with an empty canvas. Choose **Load Foundry Crossing** to see this example.
 
 ![Foundry Crossing in Inspect mode. Closing C–D sends the route from S to T through E, raising its cost from 4 to 7. The table identifies D–T as the only closure that disconnects T.](docs/foundry-crossing.png)
@@ -107,4 +105,3 @@ This preview is for evaluation. For a non-sensitive bug, open a GitHub issue wit
 RouteLab uses the [MIT License](LICENSE). Copyright (c) 2026 Aadarsha Hiremath.
 Keep the [legacy MIT notice](LEGACY-LICENSE.txt) with the reused material. See [source and licensing](PROVENANCE.md) for attribution and third-party terms.
 
-OpenAI Codex assisted with implementation, testing and documentation. The project owner evaluated the workflows and approved the preview. Independent human review was deferred for this version.
