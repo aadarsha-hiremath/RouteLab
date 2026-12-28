@@ -1,0 +1,20 @@
+RouteLab 1
+room A
+room B
+room C
+room D
+room E
+room S
+room T
+room X
+passage A C 1
+passage A S 1
+passage B C 1
+passage B S 1
+passage C D 1
+passage C E 2
+passage D E 2
+passage D T 1
+passage S X 1
+entry S
+objective T

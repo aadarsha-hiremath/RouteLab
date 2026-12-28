@@ -1,0 +1,11 @@
+RouteLab 1
+title East  wing
+room A
+room B
+room C
+room X
+passage A B 2
+passage A C 5
+passage B C 1
+entry A
+objective C

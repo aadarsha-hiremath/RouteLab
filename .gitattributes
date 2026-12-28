@@ -1,0 +1,3 @@
+* text=auto eol=lf
+LEGACY-LICENSE.txt -text
+src/min-heap.ts -text

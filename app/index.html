@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0D0E10">
+<meta name="description" content="Check how individual passage closures affect a route through your level.">
+<title>RouteLab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="workspace.css">
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#graph">Skip to room graph</a>
+<a class="skip" href="#analysis">Skip to passage closures</a>
+<header>
+  <div class="brand"><span data-icon="logo"></span>RouteLab</div>
+  <div class="project"><h1><button id="title" translate="no" title="Edit project title"></button></h1><span id="edited" hidden>Edited</span></div>
+  <input type="file" id="file" accept=".routelab,.routelabx" hidden>
+  <div class="files">
+    <button id="guide" aria-controls="tour" aria-expanded="false" title="Open or replay the guide">Help</button>
+    <button id="new" data-icon="new">New</button>
+    <button id="open" data-icon="open">Open</button>
+    <button id="export" title="Export a graph or keep custom room positions" data-icon="down">Export</button>
+  </div>
+</header>
+<noscript>Enable JavaScript to use RouteLab.</noscript>
+<div id="notice" role="status" hidden></div>
+<main>
+  <section id="tour" hidden aria-label="Practice guide">
+    <div aria-live="polite"><h3 id="step"></h3><p id="lesson"></p></div>
+    <div class="tools"><button id="back">Back</button><button id="next" class="primary">Next</button><button id="skip">Skip guide</button></div>
+  </section>
+  <div id="toolbar">
+    <div class="modes" role="group" aria-label="Graph mode">
+      <button id="inspect" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l6 18 3-8 8-3Z"/></svg>Inspect</button>
+      <button id="editing" data-icon="edit" aria-pressed="false">Edit graph</button>
+    </div>
+    <button id="toggle" aria-expanded="false" aria-controls="records" data-icon="rail">Level records</button>
+    <div id="editTools" class="tools" hidden>
+      <button id="addRoom" data-icon="room">Room</button>
+      <button id="addPass" data-icon="passage">Connect</button>
+      <button id="move">Move</button>
+      <button id="moreTools" aria-expanded="false" aria-controls="extras">More ▾</button>
+      <div id="extras" hidden>
+        <button id="manual">Passage form</button>
+        <button id="paste" data-icon="paste">Paste records</button>
+        <button id="guides" aria-pressed="false">Guides off</button>
+        <button id="reset">Reset layout</button>
+      </div>
+    </div>
+    <div class="query">
+      <label>Entry <select id="entry" name="entry"></select></label>
+      <span data-icon="right"></span>
+      <label>Objective <select id="objective" name="objective"></select></label>
+      <label class="analysisMode">Analysis
+        <select id="mode" aria-label="Analysis mode" aria-describedby="modeHint" autocomplete="off">
+          <option value="manual">Manual</option><option value="auto">Automatic</option>
+        </select>
+      </label>
+      <small class="sr" id="modeHint">Automatic checks follow valid graph edits. Opened files start unchecked.</small>
+      <button id="check" class="primary" data-icon="play">Check passages</button>
+    </div>
+  </div>
+  <div id="workspace">
+    <aside id="records" aria-label="Level records" hidden>
+      <div class="bar"><h2>Level records</h2><button id="hideRecords" aria-label="Collapse level records" data-icon="collapse"></button></div>
+      <div id="recordList" role="region" aria-label="Rooms and passages" tabindex="0"></div>
+      <div id="context"></div>
+    </aside>
+    <div id="center">
+      <section id="graph" tabindex="-1" aria-labelledby="graphTitle">
+        <div class="graphbar">
+          <div class="graphheading"><h2 id="graphTitle">Room graph</h2><span id="counts"></span></div>
+          <div id="viewTools">
+            <div class="scale">
+              <button id="less" aria-label="Zoom out" data-icon="minus"></button>
+              <output id="percent">100%</output>
+              <button id="more" aria-label="Zoom in" data-icon="plus"></button>
+            </div>
+            <button id="pan" title="Pan with the pointer or arrow keys" aria-label="Pan graph" aria-pressed="false" data-icon="pan"></button>
+            <button id="fit" data-icon="fit">Fit</button>
+            <button id="expand" data-icon="expand" aria-pressed="false">Expand</button>
+          </div>
+        </div>
+        <div id="viewport" tabindex="0" aria-label="Room graph" role="region" aria-describedby="hint">
+          <svg id="drawing" xmlns="http://www.w3.org/2000/svg" translate="no" role="group" aria-label="Rooms and two-way passage costs"></svg>
+          <div id="blank" hidden>
+            <h2>Start a level</h2><p>Add rooms and connect them, or explore a sample.</p>
+            <button id="first">Add room</button><button id="sample" class="primary">Load Foundry Crossing</button>
+          </div>
+        </div>
+        <p class="sr" id="hint">Arrow keys pan. Plus and minus zoom. Zero fits the graph. Tab to a room or passage, then use Enter or Space. Level records offers a text view.</p>
+        <div id="legend"></div>
+      </section>
+      <section id="dock" aria-label="Selection and editing">
+        <div id="selection" class="tools"></div>
+        <div id="inline" hidden></div>
+        <div class="notes"><p id="tip" role="status"></p><small id="session">Export a custom layout with your level</small></div>
+      </section>
+    </div>
+    <section id="analysis" tabindex="-1" aria-labelledby="closureTitle">
+      <section id="comparison" tabindex="0" aria-label="Route comparison"></section>
+      <div class="intro"><div class="bar"><h2 id="closureTitle">Passage closures</h2><span id="total"></span></div>
+        <p>Each test blocks one passage without deleting it.</p>
+        <div class="filters">
+          <label><span data-icon="filter"></span><select aria-label="Filter by closure outcome" name="filter" id="filter">
+            <option value="all">All outcomes</option><option value="0">Disconnected</option><option value="1">Longer route</option>
+            <option value="2">Equal-cost reroute</option><option value="3">Route intact</option>
+          </select></label>
+          <button id="rank" data-icon="sort">Impact order</button>
+        </div>
+      </div>
+      <div id="scroll" tabindex="0" role="region" aria-label="Closure results">
+        <table>
+          <thead><tr>
+            <th scope="col"><button data-sort="key">Passage</button></th>
+            <th scope="col"><button data-sort="kind">Outcome</button></th>
+            <th scope="col"><button data-sort="cost">Cost</button></th>
+            <th scope="col"><button data-sort="delta">Change</button></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="noResults"></div>
+      </div>
+      <div id="foot"></div>
+    </section>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="Close" data-icon="close"></button></div><div id="content"></div></dialog>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+</body>
+</html>
