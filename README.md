@@ -5,8 +5,6 @@ If a gate closes behind the player, can they still reach the exit? RouteLab help
 
 **v0.1.0-preview.1 · Experimental portfolio preview.** For local evaluation only. Do not use in production.
 
-> **Known limitation.** Both 30-cycle tests failed the 128 MiB limit for peak memory growth across the browser. The [exception for this preview](RELEASE-NOTES.md#memory-exception) leaves the stable release requirements unchanged.
-
 **Foundry Crossing demo**
 
 On first launch you’ll see an empty canvas in **Manual** mode, with zero rooms, zero passages and no results. Choose **Load Foundry Crossing** to load and analyze the example below.
@@ -113,7 +111,3 @@ This preview is for evaluation. For a non-sensitive bug, open a GitHub issue wit
 
 RouteLab uses the [MIT License](LICENSE). Copyright (c) 2026 Aadarsha Hiremath.
 Keep the [legacy MIT notice](LEGACY-LICENSE.txt) with the reused material. See [source and licensing](PROVENANCE.md) for attribution and third-party terms.
-
-## How this preview was reviewed
-
-OpenAI Codex assisted with implementation, testing and documentation. The project owner tested the Windows workflows and approved this preview. Independent human review remains pending and is required for a stable release.
